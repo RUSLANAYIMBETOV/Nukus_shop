@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>ProShop - Demo</title>
+<style>
+body
+     {
+    font-family: Arial, sans-serif;
+    background: #fbfbfb;
+    padding: 20px;
+    color: #333;
+    
+}
+
+h1 { color: rgb(0, 0, 0); }
+.row { display: flex; gap: 20px; align-items: flex-start; }
+.product-card 
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 250px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.product-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    background: #f7f7f7;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.product-list {
+    flex: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    
+}
+.cart-box {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.cart-item {
+    border-bottom: 1px solid #ddd;
+    padding: 5px 0;
+}
+
+.admin-box {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 25px;
+    width: 350px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    display:none;
+}
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+button {
+    padding: 10px 18px;
+    background: #6c5ce7;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.logout-btn {
+    background: #ff4d4d;
+    border: none;
+    padding: 8px 14px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #ffffff;
+}
+#loginBox {
+    background: url("https://sandbox.openai.com/mnt/data/bc3858e3-5a19-4660-8c00-b9a04dcb3c4f.jpg")
+    no-repeat center center/cover;
+    min-height: 100vh;
+}
+/* ☰ Admin menu tugma */
+#menuToggle {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    color: rgb(0, 0, 0);
+    font-size: 22px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20000;
+    display: none; /* faqat admin uchun */
+}
+
+/* ADMIN SIDEBAR */
+#adminSidebar {
+    position: fixed;
+    top: 70px;              /* ⬅️ MUHIM */
+    left: -320px;
+    width: 300px;
+    height: calc(100vh - 70px); /* ⬅️ MUHIM */
+    background: #ffffff;
+    padding: 0px;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.25);
+    transition: 0.3s ease;
+    z-index: 15000;
+    overflow-y: auto;
+}
+
+
+/* OCHILGAN HOLAT */
+#adminSidebar.active {
+    left: 0;
+}
+.sidebar-item {
+    padding: 14px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    background: #f2f2f2;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.sidebar-item:hover {
+    background: #6c5ce7;
+    color: white;
+}
+
+.sidebar-content {
+    display: none;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #fafafa;
+    border-radius: 8px;
+}
+
+#userMenuToggle{
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 48px;
+    height: 48px;
+    background: #6c5ce7;
+    color: white;
+    font-size: 22px;
+    border-radius: 12px;
+    display: none; /* faqat mehmon */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20000;
+}
+
+#userSidebar{
+    position: fixed;
+    top: 70px;
+    left: -320px;      /* YOPIQ */
+    width: 300px;
+    height: calc(100vh - 70px);
+    background: #fff;
+    padding: 0;        /* MUHIM */
+    box-shadow: 4px 0 20px rgba(0,0,0,0.25);
+    transition: left 0.3s ease;
+    z-index: 15000;
+    overflow-y: auto;
+}
+
+#userSidebar.active{
+    left: 0;           /* OCHIQ */
+}
+
+#userOverlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 14000;
+    display: none;
+}
+
+
+/* USER SIDEBAR */
+#userSidebar {
+    position: fixed;
+    top: 70px;
+    left: -320px;
+    width: 300px;
+    height: calc(100vh - 70px);
+    background: #fff;
+    padding: 0px;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.25);
+    transition: left 0.3s ease;
+    z-index: 15000;
+    overflow-y: auto;
+}
+
+#userSidebar.active {
+    left: 0;
+}
+
+.sidebar-item.logout {
+    background: #ff4d4d;
+    color: white;
+}
+#sidebarOverlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 14000;
+    display: none;
+}
+.order-badge{
+    background:#ff4757;
+    color:white;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:13px;
+    margin-left:8px;
+    font-weight:700;
+    min-width:28px;
+    text-align:center;
+}
+
+</style>
+</head>
+<body>
+    
+    <!-- OVERLAY -->
+<div id="sidebarOverlay" onclick="closeAdminPanel()"></div>
+    <!-- ☰ USER MENU TOGGLE -->
+<div id="userMenuToggle" onclick="toggleUserPanel()">☰</div>
+
+<!-- USER OVERLAY -->
+<div id="userOverlay" onclick="closeUserPanel()"></div>
+
+<!-- USER SIDEBAR -->
+<div id="userSidebar">
+
+    <div class="sidebar-item" onclick="toggleUserSection('userProfile')">
+        👤 Profilim
+    </div>
+    <div id="userProfile" class="sidebar-content"></div>
+    <div class="sidebar-item" onclick="toggleUserSection('courierSection')">
+    📊 Aloqa
+    <div id="courierSection" class="sidebar-content">
+    <div style="
+        background:#f7ef02;
+        padding:14px;
+        border-radius:12px;
+        text-align:center;
+        font-weight:600;
+    ">
+        🚚 Kuryer bilan aloqa<br><br>
+
+        📞 <a href="tel:+998901234567">+998 91 305 24 27</a><br><br>
+
+        💬 <a href="https://t.me/Nukus_Optom_shop_Admin" target="_blank">
+            Telegram orqali yozish
+        </a>
+    </div>
+    
+</div>
+
+    </div>
+    <div id="courierSection" class="sidebar-content"></div>
+    <div class="sidebar-item" onclick="toggleUserSection('userOrders')">
+        <span>📦 Buyurtmalarim</span>
+    
+    </div>
+    <span id="userOrders" class="order-guest">0</span>
+    <div  class="sidebar-content"></div>
+
+    <div class="sidebar-item logout" onclick="logoutGuest()">
+        🚪 Chiqish
+    </div>
+
+</div>
+
+<!-- GUEST INFO MODAL -->
+<div id="guestInfoBox" style="
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+z-index:9999;
+">
+  <div style="background:white;padding:20px;border-radius:10px;width:320px;">
+    <h3>👤 Ma’lumotlaringiz</h3>
+
+    <input id="guestName" placeholder="Ismingiz">
+    <input id="guestSurname" placeholder="Familyangiz">
+    <input id="guestPhone" placeholder="Telefon raqam">
+     <button onclick="saveGuestInfo()">💾 Saqlash</button>
+     
+  </div>
+</div>
+<!-- MEHMON UCHUN CHIQISH -->
+    <div id="guestHeader" style="display:none; margin-bottom:15px;">
+    <div id="guestOrders"></div>
+    
+</div>
+
+<h1>🛒 Nukus Optom Sawda</h1>
+<select id="sortSelect" onchange="sortGuestProducts()" style="padding:8px;border-radius:8px;">
+    <option value="new">🆕 Yangi qo‘shilgan</option>
+    <option value="cheap">⬇ Arzon narx</option>
+    <option value="expensive">⬆ Qimmat narx</option>
+    <option value="az">A → Z</option>
+    <option value="za">Z → A</option>
+</select>
+
+<div class="row">
+    <div class="product-list" id="productList"></div>
+
+    <div class="cart-box">
+        <h3>🛍 Savatcha</h3>
+        <button onclick="placeOrder()">Buyurtma berish</button>
+        <div id="cartList"></div>
+        <h3>Jami: <span id="total">0</span> so'm</h3>
+    </div>
+</div>
+<!-- ☰ TOGGLE BUTTON -->
+ 
+<div id="menuToggle" onclick="toggleAdminPanel()">☰</div>
+
+
+<!-- ADMIN SIDEBAR -->
+<div id="adminSidebar">
+
+    <!-- ADMIN PROFILE -->
+    <div class="sidebar-item" onclick="toggleSection('profileSection')">
+        👤 Admin profili
+    </div>
+    <div id="profileSection" class="sidebar-content">
+        <div id="adminProfileInfo"></div>
+    </div>
+
+    <!-- STATISTIKA (ISHLAYDIGANI QOLADI) -->
+    <div class="sidebar-item" onclick="toggleSection('statsSection')">
+        👥 Mehmonlar
+    </div>
+    
+    <div class="sidebar-item" onclick="toggleSection('statsSection')">
+        📊 Statistika
+    </div>
+    <div id="statsSection" class="sidebar-content">
+        <div id="adminStats"></div>
+    </div>
+
+    <!-- MAHSULOT QO‘SHISH (STATISTIKADAN NUSXA) -->
+    <div class="sidebar-item" onclick="toggleSection('productAddSection')">
+        🛠 Mahsulot qo‘shish
+    </div>
+    <div id="productAddSection" class="sidebar-content">
+        📦 Buyurtmalar
+    <div id="orderList"></div>
+    
+        <input id="pName" placeholder="Mahsulot nomi">
+        <input id="pPrice" type="number" placeholder="Narxi">
+        <input id="pCategory" placeholder="Bo‘lim">
+        <textarea id="pDesc" placeholder="Tavsif"></textarea>
+        <input id="pImage" placeholder="Rasm URL">
+        <button onclick="addProduct()">Qo‘shish</button>
+        <button onclick="logoutAdmin()" style="background:#ff7675;margin-top:10px;">Chiqish</button>
+    </div>
+    
+
+</div>
+
+
+
+    <div id="statsSection" class="sidebar-content"> id="orderList"></div>
+        <div id="adminStats"></div>
+    </div>
+    
+</div>
+
+<!-- ADMIN PANEL -->
+ <div class="admin-header" id="adminHeader" style="display:none;">
+    
+    <button class="logout-btn" onclick="logoutAdmin()">Chiqish</button>
+</div>
+<!-- ADMIN PROFIL -->
+<div class="admin-box" id="adminProfile" style="display:none;">
+    
+    <div id="adminStatsSidebar"></div>
+
+</div>
+
+<div  class="admin-box" id="adminBox">
+
+
+
+
+</select>
+<select id="categoryFilter" onchange="filterByCategory()"
+style="padding:8px;border-radius:8px;">
+    <option value="all">📦 Barchasi</option>
+</select>
+
+</div>
+
+<script>
+    
+    function closeAdminPanel(){
+    const sidebar = document.getElementById("adminSidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    
+    sidebar.classList.remove("active");
+    overlay.style.display = "none";
+}
+
+    function toggleAdminPanel(){
+    const sidebar = document.getElementById("adminSidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+
+    sidebar.classList.toggle("active");
+    overlay.style.display = sidebar.classList.contains("active")
+        ? "block"
+        : "none";
+}
+
+
+    function toggleSection(id){
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === "block" 
+    ? "none" 
+    : "block";
+}
+
+    function placeOrder(){
+    if(cart.length === 0){
+        alert("Savatcha bo‘sh");
+        
+
+        return;
+        
+
+    }
+
+    const isAdmin = localStorage.getItem("isAdmin") === "yes";
+
+    // ❗ faqat MEHMON uchun tekshiramiz
+    if(!isAdmin){
+        const guest = JSON.parse(localStorage.getItem("guestInfo"));
+        if(!guest){
+            alert("Avval Google orqali kirib ma’lumot kiriting");
+            return;
+        }
+    }
+
+    const guest = isAdmin
+        ? { name: "ADMIN", surname: "", phone: "" }
+        : JSON.parse(localStorage.getItem("guestInfo"));
+
+    orders.push({
+        id: Date.now(),
+        guest,
+        items: cart,
+        total: cart.reduce((s,c)=>s+c.qty*c.price,0),
+        date: new Date().toLocaleString(),
+        status: "Qabul qilindi"
+    });
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+    cart = [];
+    renderCart();
+    renderUserOrders();
+    alert("✅ Buyurtma qabul qilindi");
+}
+
+
+
+
+</script>
+
+<!-- LOGIN PANEL -->
+<div id="loginBox" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:flex;justify-content:center;align-items:center;">
+<div style="background:white;padding:20px;border-radius:10px;width:300px;">
+<h3>Kirish</h3>
+
+<input id="loginPassword" type="password" placeholder="Admin parol">
+<button onclick="loginAdmin()">Kirish</button>
+<br><br>
+
+<!-- GOOGLE LOGIN -->
+ <div class="admin-header" >
+
+<div id="g_id_onload"
+     data-client_id="393676066864-4j1gcns158mq9ma6d1t5rosub0cl73da.apps.googleusercontent.com"
+     data-callback="onGoogleLogin">
+</div>
+<div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline"></div>
+
+</div>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jwt-decode/build/jwt-decode.min.js"></script>
+    
+<script>
+    
+    const guest = document.getElementById("userOrderCount");
+if(guest) guest.textContent = "0";
+
+    function renderUserOrders(){
+    const box = document.getElementById("userOrders");
+    if(!box) return;
+
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+    const guest = JSON.parse(localStorage.getItem("guestInfo"));
+
+    // 🔒 Mehmon kirmagan
+    if(!guest){
+        box.innerHTML = `
+            <div style="text-align:center;padding:15px">
+                🔐 Buyurtmalarni ko‘rish uchun tizimga kiring
+            </div>
+        `;
+        return;
+    }
+
+    // ✅ Faqat shu mehmonning buyurtmalari
+    const myOrders = orders.filter(o =>
+        o.guest && o.guest.phone === guest.phone
+    );
+
+    // 🟡 Buyurtma yo‘q
+    if(myOrders.length === 0){
+        box.innerHTML = `
+            <div style="text-align:center;padding:15px">
+                📦 Hali buyurtma bermagansiz
+            </div>
+        `;
+        return;
+    }
+
+    // ✅ Buyurtmalarni chiqaramiz
+box.innerHTML = myOrders.map((o, index) => `
+    <div style="
+        background:#f7f7ff;
+        border-radius:12px;
+        padding:12px;
+        margin-bottom:12px
+    ">
+        <b>🧾 Buyurtma #${index + 1}</b><br>
+        🕒 ${o.date}<br>
+        🚚 Holat: <b>${o.status}</b>
+
+        <hr>
+
+        <b>🛒 Xarid qilingan mahsulotlar:</b>
+
+        <div>
+            ${o.items.map(i => `
+                <div style="
+                    display:flex;
+                    gap:10px;
+                    align-items:center;
+                    background:#fff;
+                    padding:8px;
+                    border-radius:10px;
+                    margin-top:8px
+                ">
+                    <img 
+                        src="${i.image || 'https://via.placeholder.com/60'}"
+                        style="
+                            width:60px;
+                            height:60px;
+                            object-fit:cover;
+                            border-radius:8px
+                        "
+                    >
+
+                    <div style="flex:1">
+                        <div style="font-weight:600">
+                            ${i.name}
+                        </div>
+                        <div style="font-size:13px;color:#555">
+                            ${i.qty} × ${i.price} so‘m
+                        </div>
+                    </div>
+
+                    <div style="font-weight:700">
+                        ${i.qty * i.price} so‘m
+                    </div>
+                </div>
+            `).join("")}
+        </div>
+
+        <hr>
+        <b>💰 Jami: ${o.total} so‘m</b>
+    </div>
+`).join("");
+
+}
+
+
+    function saveGuestInfo(){
+    const name = document.getElementById("guestName").value.trim();
+    const surname = document.getElementById("guestSurname").value.trim();
+    const phone = document.getElementById("guestPhone").value.trim();
+
+    const guestInfo = {
+        id: localStorage.getItem("guestId"),
+        name,
+        surname,
+        phone,
+        email: localStorage.getItem("guestEmail")
+    };
+
+    localStorage.setItem("guestInfo", JSON.stringify(guestInfo));
+
+    document.getElementById("guestInfoBox").style.display = "none";
+    document.getElementById("adminHeader").style.display = "none";
+
+    alert("✅ Ma’lumotlar saqlandi");
+}
+
+let products = JSON.parse(localStorage.getItem("products")) || [];
+let cart = [];
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+function sortProducts() {
+    const type = document.getElementById("adminSort").value;
+
+    if (type === "new") {
+        products.sort((a, b) => b.id - a.id);
+    }
+    else if (type === "old") {
+        products.sort((a, b) => a.id - b.id);
+    }
+    else if (type === "price_asc") {
+        products.sort((a, b) => a.price - b.price);
+    }
+    else if (type === "price_desc") {
+        products.sort((a, b) => b.price - a.price);
+    }
+    else if (type === "name_asc") {
+        products.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    else if (type === "name_desc") {
+        products.sort((a, b) => b.name.localeCompare(a.name));
+    }
+
+    renderProducts(); // 🔥 SHART
+}
+
+
+function renderCard(p) {
+    return `
+    <div class="product-card">
+        <img src="${p.image || 'https://via.placeholder.com/200'}"
+        style="width:100%;height:150px;object-fit:cover;border-radius:10px;">
+        <small>📂 ${p.category}</small>
+        <h3>${p.name}</h3>
+        <p>${p.description || ""}</p>
+        <strong>${p.price} so'm</strong><br><br>
+        <button onclick="addToCart(${p.id})">Savatchaga</button>
+    </div>`;
+}
+function toggleUserPanel(){
+    const userSidebar = document.getElementById("userSidebar");
+    const userOverlay = document.getElementById("userOverlay");
+    userSidebar.classList.toggle("active");
+    userOverlay.style.display =
+        userSidebar.classList.contains("active") ? "block" : "none";
+}
+
+function closeUserPanel(){
+    document.getElementById("userSidebar").classList.remove("active");
+    document.getElementById("userOverlay").style.display = "none";
+    userSidebar.classList.remove("active");
+    userOverlay.style.display = "none";
+}
+
+function toggleUserSection(id){
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+function rendercourierSection(){
+    const box = document.getElementById("courierSection");
+    if(!box) return;
+
+    const user = JSON.parse(localStorage.getItem("guestInfo"));
+
+    if(!user){
+        box.innerHTML = `
+            <p>👤 Profilni ko‘rish uchun tizimga kiring</p>
+        `;
+        return;
+    }
+
+    document.getElementById("userMenuToggle").style.display = "flex";
+
+    box.innerHTML = `
+        <p><b>👤 ${user.name} ${user.surname}</b></p>
+        <p>📞 ${user.phone}</p>
+        <p>📧 ${user.email}</p>
+    `;
+}
+function callCourier(){
+    window.location.href = "tel:+998901234567";
+}
+
+
+// Render products
+function sortGuestProducts() {
+    const type = document.getElementById("sortSelect").value;
+
+    if (type === "cheap") products.sort((a, b) => a.price - b.price);
+    if (type === "expensive") products.sort((a, b) => b.price - a.price);
+    if (type === "az") products.sort((a, b) => a.name.localeCompare(b.name));
+    if (type === "za") products.sort((a, b) => b.name.localeCompare(a.name));
+    if (type === "new") products.sort((a, b) => b.id - a.id);
+    renderProducts(); // 🔥 MUHIM
+    
+}
+
+function renderProducts() {
+    const isAdmin = localStorage.getItem("isAdmin") === "yes";
+    const box = document.getElementById("productList");
+    const list = filteredProducts.length ? filteredProducts : products;
+    box.innerHTML = list.map(p => `
+        <div class="product-card">
+            <img src="${p.image || 'https://via.placeholder.com/200'}"
+                 style="width:100%;height:150px;object-fit:cover;border-radius:10px;">
+
+            <h3>${p.name}</h3>
+            
+            <strong>${p.price} so'm</strong><br><br>
+
+            <button onclick="addToCart(${p.id})">Savatchaga</button>
+            
+            ${isAdmin ? `
+            <button onclick="deleteProduct(${p.id})"
+        style="background:#e53935;color:#fff;margin-top:8px">
+        🗑 O‘chirish
+    </button>    
+            ` : ""}
+        </div>
+        
+    `).join("");
+}
+
+// Add product
+
+function addProduct() {
+    const name = document.getElementById("pName").value.trim();
+    const price = parseInt(document.getElementById("pPrice").value);
+    const category = document.getElementById("pCategory").value.trim();
+    const description = document.getElementById("pDesc").value.trim();
+    const image = document.getElementById("pImage").value.trim();
+
+    if (!name || !price || !category) {
+        alert("Nom, narx va bo‘lim majburiy!");
+        return;
+    }
+
+    products.push({
+        id: Date.now(),
+        name,
+        price,
+        category,
+        description,
+        image
+    });
+
+    localStorage.setItem("products", JSON.stringify(products));
+    updateCategoryFilter();
+    renderProducts();
+
+    pName.value = "";
+    pPrice.value = "";
+    pCategory.value = "";
+    pDesc.value = "";
+    pImage.value = "";
+}
+
+function updateCategoryFilter() {
+    const select = document.getElementById("categoryFilter");
+    const cats = [...new Set(products.map(p => p.category))];
+
+    select.innerHTML = `<option value="all">📦 Barchasi</option>` +
+        cats.map(c => `<option value="${c}">${c}</option>`).join("");
+}
+
+// Delete product
+
+function deleteProduct(id){
+    if(!confirm("Mahsulotni o‘chirmoqchimisiz?")) return;
+    
+    // Asosiy ro‘yxatdan o‘chiramiz
+    products = products.filter(p => p.id !== id);
+
+    // LocalStorage yangilanadi
+    localStorage.setItem("products", JSON.stringify(products));
+
+    // Filtrlangan ro‘yxatni ham yangilaymiz
+    let filteredProducts = null;
+
+
+    renderProducts();
+    alert("✅ Mahsulot o‘chirildi");
+}
+
+
+// Cart
+function addToCart(id){
+    const product = products.find(p => p.id === id);
+    const item = cart.find(c=>c.id===id);
+    if(item) item.qty++;
+    else cart.push({...product, qty:1});
+    renderCart();
+}
+function renderCart(){
+    const box=document.getElementById("cartList");
+    box.innerHTML=cart.map(c=>`<div class="cart-item">${c.name} — ${c.qty} × ${c.price} so'm</div>`).join("");
+    document.getElementById("total").textContent = cart.reduce((s,c)=>s+c.qty*c.price,0);
+}
+
+
+// Admin login
+function printOrder(id){
+    const o = orders.find(x => x.id === id);
+    
+    let win = window.open("", "", "width=400");
+    win.document.write(`
+        <h3>🧾 Buyurtma #${o.id}</h3>
+        <p>${o.guest.name} ${o.guest.surname}</p>
+        <p>${o.guest.phone}</p>
+        <hr>
+        ${o.items.map(i => `
+            <div>${i.name} — ${i.qty} × ${i.price}</div>
+        `).join("")}
+        <hr>
+        <b>Jami: ${o.total} so'm</b>
+    `);
+    win.print();
+}
+
+function loginAdmin(){
+    const pass=document.getElementById("loginPassword").value;
+    if(pass==="12345"){
+        localStorage.setItem("isAdmin","yes");
+        document.getElementById("adminBox").style.display = "block";
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("adminHeader").style.display = "none";
+        document.getElementById("menuToggle").style.display = "block";
+        renderOrders();
+        renderAdminProfile();
+        alert("Admin sifatida kirdingiz!");
+        google.accounts.id.disableAutoSelect();
+    } else {
+        localStorage.setItem("isAdmin","no");
+        alert("Noto‘g‘ri parol! Mehmon sifatida kirildi.");
+    }
+}
+function renderGuestOrdersSafe(){
+    const box = document.getElementById("guestOrders");
+    if(!box) return;
+
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+    const guestPhone = localStorage.getItem("guestPhone");
+
+    const myOrders = orders.filter(o => o.guest.phone === guestPhone);
+
+    if(myOrders.length === 0){
+        box.innerHTML = "";
+        return;
+    }
+
+    box.innerHTML = myOrders.map(o => `
+        <div style="border-bottom:1px solid #ddd;padding:8px">
+            📦 <b>${o.items.map(i=>i.name).join(", ")}</b><br>
+            💰 ${o.total} so'm<br>
+            🕒 ${o.date}<br>
+            Holat: <b>${o.status}</b>
+        </div>
+    `).join("");
+}
+
+function renderOrders(){
+    const box = document.getElementById("adminStats");
+    
+    box.innerHTML = orders.map(o => `
+        <div style="border-bottom:1px solid #ddd;padding:10px">
+
+            <b>👤 ${o.guest.name} ${o.guest.surname}</b><br>
+            📞 <a href="tel:${o.guest.phone}">${o.guest.phone}</a><br>
+            💰 <b>${o.total} so'm</b><br>
+            🕒 ${o.date}<br>
+
+            📦 Holat:
+            <select onchange="changeOrderStatus(${o.id}, this.value)">
+        <option ${o.status==="Qabul qilindi"?"selected":""}>Qabul qilindi</option>
+        <option ${o.status==="Yetkazildi"?"selected":""}>Yetkazildi</option>
+        </select>
+
+
+            <hr>
+
+            <b>🛒 Xarid qilingan mahsulotlar:</b>
+            <div style="margin-top:10px">
+    ${o.items.map(i => `
+        <div style="
+            display:flex;
+            gap:10px;
+            align-items:center;
+            background:#f7f7f7;
+            padding:10px;
+            border-radius:10px;
+            margin-bottom:8px
+        ">
+            <img
+                src="${i.image || 'https://via.placeholder.com/60'}"
+                style="
+                    width:60px;
+                    height:60px;
+                    object-fit:cover;
+                    border-radius:8px
+                "
+            >
+
+            <div style="flex:1">
+                <div style="font-weight:600">
+                    ${i.name}
+                </div>
+                <div style="font-size:13px;color:#555">
+                    ${i.qty} × ${i.price} so‘m
+                </div>
+            </div>
+
+            <div style="font-weight:700">
+                ${i.qty * i.price} so‘m
+            </div>
+        </div>
+    `).join("")}
+</div>
+
+
+            <div style="margin-top:10px">
+                <button onclick="openTelegram('${o.guest.phone}','${o.guest.name}')">
+                    
+                    📲 Telegram
+                </button>
+
+                <button onclick="openWhatsApp('${o.guest.phone}','${o.guest.name}')">
+                    💬 WhatsApp
+                </button>
+            </div>
+
+        </div>
+    `).join("");
+}
+function openTelegram(phone){
+    window.open(`https://t.me/${phone}`, "_blank");
+}
+function openWhatsApp(phone){
+    window.open(`https://wa.me/${phone}`, "_blank");
+}
+function changeOrderStatus(id, status){
+    const order = orders.find(o => o.id === id);
+    if(order){
+        order.status = status;
+        localStorage.setItem("orders", JSON.stringify(orders));
+        renderOrders();
+    }
+}
+
+
+let filteredProducts = [];
+
+
+function filterByCategory() {
+    const cat = document.getElementById("categoryFilter").value;
+
+    if (cat === "all") {
+        filteredProducts = null; // 🔥 MUHIM
+    } else {
+        filteredProducts = products.filter(p => p.category === cat);
+    }
+
+    renderProducts();
+}
+
+
+
+// Logout
+function logoutGuest(){
+    if(!confirm("Haqiqatan ham chiqmoqchimisiz?")) return;
+
+    localStorage.removeItem("guestId");
+    localStorage.removeItem("guestEmail");
+    localStorage.removeItem("guestInfo");
+    localStorage.setItem("isAdmin", "no");
+
+    updateUIByRole();
+
+    alert("Mehmon akkauntdan chiqdingiz");
+}
+
+
+function logoutAdmin() {
+    if (!confirm("Haqiqatan ham admindan chiqmoqchimisiz?")) return;
+
+    localStorage.setItem("isAdmin", "no");
+
+    updateUIByRole(); // 🔥 MUHIM
+
+    alert("Admin akkauntdan chiqdingiz");
+}
+
+
+
+
+// Google login callback
+
+function onGoogleLogin(response) {
+    const data = jwt_decode(response.credential);
+    const adminEmails = ["ayimbetovruslan55@gmail.com"];
+
+    // Avval hamma UI ni tozalaymiz
+    resetUI();
+
+    if (adminEmails.includes(data.email)) {
+        // ===== ADMIN =====
+        localStorage.setItem("isAdmin", "yes");
+
+        // Guest ma’lumotlarini tozalaymiz
+        localStorage.removeItem("guestId");
+        localStorage.removeItem("guestEmail");
+        localStorage.removeItem("guestInfo");
+
+        loginBox.style.display = "none";
+        adminBox.style.display = "block";
+        adminHeader.style.display = "flex";
+        menuToggle.style.display = "block";
+
+        renderOrders();
+        renderAdminProfile();
+
+        alert("Google orqali ADMIN sifatida kirdingiz!");
+
+    } else {
+        // ===== MEHMON =====
+        localStorage.setItem("isAdmin", "no");
+
+        // Guest ma’lumotlarini saqlaymiz
+        localStorage.setItem("guestId", data.sub);
+        localStorage.setItem("guestEmail", data.email);
+
+        loginBox.style.display = "none";
+        guestHeader.style.display = "block";
+        guestInfoBox.style.display = "flex";
+        userMenuToggle.style.display = "flex";
+
+        renderGuestOrdersSafe();
+        renderUserProfile();
+        renderUserOrders();
+
+        alert("Google orqali MEHMON sifatida kirdingiz. Ma’lumotlarni kiriting.");
+    }
+}
+
+
+// Onload
+document.addEventListener("DOMContentLoaded", () => {
+    updateCategoryFilter();
+    renderProducts();
+    updateUIByRole();
+});
+
+function resetUI() {
+    // Admin
+    adminBox.style.display = "none";
+    adminHeader.style.display = "none";
+    menuToggle.style.display = "none";
+    adminSidebar?.classList.remove("active");
+
+    // Guest
+    guestHeader.style.display = "none";
+    guestInfoBox.style.display = "none";
+    userMenuToggle.style.display = "none";
+
+    // Umumiy
+    loginBox.style.display = "none";
+}
+
+function renderGuests() {
+    const guestInfo = JSON.parse(localStorage.getItem("guestInfo"));
+    if (!guestInfo) return;
+
+    let guests = JSON.parse(localStorage.getItem("guests")) || [];
+
+    const exists = guests.some(g => g.email === guestInfo.email);
+    if (!exists) {
+        guests.push(guestInfo);
+        localStorage.setItem("guests", JSON.stringify(guests));
+    }
+}
+function updateUIByRole() {
+    const isAdmin = localStorage.getItem("isAdmin") === "yes";
+
+    // 🔴 HAMMASINI YOPAMIZ
+    adminBox.style.display = "none";
+    adminHeader.style.display = "none";
+    menuToggle.style.display = "none";
+    userMenuToggle.style.display = "none";
+    guestHeader.style.display = "none";
+
+    adminSidebar.classList.remove("active");
+    userSidebar.classList.remove("active");
+    sidebarOverlay.style.display = "none";
+    userOverlay.style.display = "none";
+
+    if (isAdmin) {
+        // ===== ADMIN =====
+        adminBox.style.display = "block";
+        adminHeader.style.display = "flex";
+        menuToggle.style.display = "block";
+        loginBox.style.display = "none";
+
+        renderOrders();
+        renderAdminProfile();
+    } else {
+        // ===== MEHMON / LOGIN =====
+        const guest = localStorage.getItem("guestInfo");
+
+        if (guest) {
+            userMenuToggle.style.display = "flex";
+            guestHeader.style.display = "block";
+            loginBox.style.display = "none";
+            renderUserOrders();
+        } else {
+            loginBox.style.display = "flex";
+        }
+    }
+
+    renderProducts(); // 🔥 admin delete tugmasi to‘g‘ri chiqadi
+}
+
+</script>
+
+</body>
+</html>
